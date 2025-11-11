@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>じゃんけん</title>
+
+        <!-- CSS読み込み -->
+        <link rel="stylesheet" href="css/style.css" />
+
+        <!-- jQuery読み込み -->
+        <script src="js/jquery-3.7.1.min.js"></script>
+    </head>
+<body>
+<header>
+    <h1>じゃんけん</h1>
+</header>
+
+<main>
+    <div class="card">
+        <ul class="choices">
+            <li id="gu" class="choice-btn">✊ グー</li>
+            <li id="choki" class="choice-btn">✌️ チョキ</li>
+            <li id="pa" class="choice-btn">✋ パー</li>
+        </ul>
+        <div class="result-area">
+            <div>
+                コンピュータの手：「<span id="pc-hand">まだ選んでいません</span>」
+            </div>
+            <div id="result" class="result">手を選んでください</div>
+        </div>
+    </div>
+</main>
+
+
+
+<script>
+// じゃんけんアプリ概要 -----------------------------------------------
+// 
+// 【基本機能】
+// - プレイヤーがグー・チョキ・パーのボタンをクリックできる
+// - コンピュータがランダムに手を選ぶ
+// - 勝敗を判定して結果を表示する
+// - 結果に応じて色分け表示する
+// 
+// 【画面構成】
+// - #gu ボタン: グーを選択
+// - #choki ボタン: チョキを選択  
+// - #pa ボタン: パーを選択
+// - #pc-hand: コンピュータの手を表示
+// - #result: 勝敗結果を表示
+// 
+// ---------------------------------------------------------------
+
+// じゃんけんゲームの JavaScript を記述してください！
+
+// グーのボタンを押されたら
+// コンピュータの手をランダムで選択
+// コンピュータの手がグーなら　あいこ
+// コンピュータの手がチョキなら　勝ち
+// コンピュータの手がパーなら　負け
+// 結果によって色分け
+
+// あとはコンピュータの手を表示させたい
+
+// グー
+$("#gu").on("click", function(){
+    const num = Math.floor(Math.random()*3)
+    $(".result").html(num);
+
+    if(num == 0){
+        $(".pc-hand").html("✊ グー")
+        $(".result").html("あいこ!")
+    }
+    else if( num == 1 ){
+        $(".pc-hand").html("✌️ チョキ")
+        $(".result").html("勝ち!")
+    }
+    else if( num == 2 ){
+        $(".pc-hand").html("✋ パー")
+        $(".result").html("負け")
+    }
+})   
+
+// チョキ
+$("#choki").on("click", function(){
+    const num = Math.floor(Math.random()*3)
+    $(".result").html(num);
+
+    if(num == 0){
+        $(".pc-hand").html("✊ グー")
+        $(".result").html("負け")
+    }
+    else if( num == 1 ){
+        $(".pc-hand").html("✌️ チョキ")
+        $(".result").html("あいこ!")
+    }
+    else if( num == 2 ){
+        $(".pc-hand").html("✋ パー")
+        $(".result").html("勝ち！")
+    }
+})   
+
+// パー
+$("#pa").on("click", function(){
+    const num = Math.floor(Math.random()*3)
+    $(".result").html(num);
+
+    if(num == 0){
+        $(".pc-hand").html("✊ グー")
+        $(".result").html("勝ち!")
+    }
+    else if( num == 1 ){
+        $(".pc-hand").html("✌️ チョキ")
+        $(".result").html("負け")
+    }
+    else if( num == 2 ){
+        $(".pc-hand").html("✋ パー")
+        $(".result").html("あいこ！")
+    }
+})   
+
+</script>
+</body>
+</html>
